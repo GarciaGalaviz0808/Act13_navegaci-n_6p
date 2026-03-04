@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'dart:async';
 
-
 class Pantalla1 extends StatefulWidget {
   const Pantalla1({super.key});
 
@@ -10,9 +9,14 @@ class Pantalla1 extends StatefulWidget {
 }
 
 class _Pantalla1State extends State<Pantalla1> {
+  // Personaliza los colores aquí
+  final Color colorFondo = const Color(0xFFEFEBE9); // Un marrón muy claro, casi beige
+  final Color colorPrincipal = const Color(0xFF5D4037); // Marrón oscuro para texto y elementos importantes
+
   @override
   void initState() {
     super.initState();
+    // Navega a la pantalla de login después de 10 segundos
     Timer(const Duration(seconds: 10), () {
       if (mounted) Navigator.pushReplacementNamed(context, '/login');
     });
@@ -21,27 +25,32 @@ class _Pantalla1State extends State<Pantalla1> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: lightBrown,
+      backgroundColor: colorFondo,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Text('Melanie Garcia',
-                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: darkBrown, fontFamily: 'serif')),
-            const Text('6° I',
-                style: TextStyle(fontSize: 18, color: darkBrown, fontFamily: 'serif', letterSpacing: 2)),
+            // Nombre y grupo con estilo de "arte"
+            const Text('Melanie Garcia', 
+              style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold, color: Color(0xFF4E342E), fontFamily: 'serif')
+            ),
+            const Text('6° I', 
+              style: TextStyle(fontSize: 18, color: Color(0xFF4E342E), fontFamily: 'serif', letterSpacing: 2)
+            ),
             const SizedBox(height: 40),
-            Image.network(logoUrl, height: 180),
+
+            // Logo de la tienda de arte
+            Image.network(
+              'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/logo%20(1).png', // Reemplaza con una URL de logo real
+              height: 180, // Tamaño ajustado para el logo
+            ),
             const SizedBox(height: 50),
-            const CircularProgressIndicator(color: darkBrown),
+
+            // Indicador de progreso con color personalizado
+            CircularProgressIndicator(color: colorPrincipal),
           ],
         ),
       ),
     );
   }
 }
-// Colores globales para que todos los archivos los usen
-const Color darkBrown = Color(0xFF3E2723);
-const Color mediumBrown = Color(0xFF5D4037);
-const Color lightBrown = Color(0xFFD7CCC8);
-const String logoUrl = 'https://raw.githubusercontent.com/GarciaGalaviz0808/imgs/refs/heads/main/logo%20(1).png';

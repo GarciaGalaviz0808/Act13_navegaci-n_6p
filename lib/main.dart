@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:myapp/widgets/pantalla1.dart';
 import 'package:myapp/widgets/pantalla2.dart';
 import 'package:myapp/widgets/pantalla3.dart';
-
+import 'package:myapp/widgets/pantalla4.dart';
+import 'package:myapp/widgets/pantalla5.dart';
+import 'package:myapp/widgets/pantalla6.dart';
 
 void main() => runApp(const MyApp());
 
@@ -15,14 +17,15 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       title: 'ArtStore - Melanie Garcia',
       theme: ThemeData(useMaterial3: true),
-      // Definición de Rutas Nombradas
       initialRoute: '/',
       routes: {
         '/': (context) => const Pantalla1(),
         '/login': (context) => const Pantalla2(),
         '/register': (context) => const Pantalla3(),
+        '/home': (context) => const Pantalla4(),
+        '/menu': (context) => const Pantalla5(),
+        '/oleo': (context) => const Pantalla6(),
       },
     );
   }
 }
-
